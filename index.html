@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady - Project Brief Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">Brief<span>Ready.</span></div>
+  <div class="tagline">Plan smarter. Build better.</div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow">SMART PROJECT PLANNING</span>
+    <h1>Turn vague requests into <span>clear briefs.</span></h1>
+    <p>Paste your client's project request. BriefReady will identify confirmed requirements, unclear details and missing information.</p>
+  </section>
+
+  <section class="input-card">
+    <label for="request">CLIENT PROJECT REQUEST</label>
+    <textarea id="request" placeholder="Example: Build a modern website quickly with a contact page..."></textarea>
+    <div class="input-footer">
+      <span>Don't include passwords or sensitive information.</span>
+      <button id="analyzeBtn" type="button">Analyze Request →</button>
+    </div>
+    <p id="error" class="error"></p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">ANALYSIS RESULTS</span>
+        <h2>Your Project Breakdown</h2>
+      </div>
+      <button id="resetBtn" type="button" class="secondary">New Request</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat confirmed-stat">
+        <strong id="confirmedCount">0</strong>
+        <span>Confirmed</span>
+      </div>
+      <div class="stat unclear-stat">
+        <strong id="unclearCount">0</strong>
+        <span>Unclear</span>
+      </div>
+      <div class="stat missing-stat">
+        <strong id="missingCount">0</strong>
+        <span>Missing</span>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <h3>✓ Confirmed Requirements</h3>
+      <p class="hint">Details explicitly mentioned by the client.</p>
+      <ul id="confirmedList"></ul>
+    </div>
+
+    <div class="result-card">
+      <h3>! Unclear Requirements</h3>
+      <p class="hint">Vague words or statements needing clarification.</p>
+      <ul id="unclearList"></ul>
+    </div>
+
+    <div class="result-card">
+      <h3>○ Missing Information</h3>
+      <p class="hint">Important details not provided by the client.</p>
+      <ul id="missingList"></ul>
+    </div>
+
+    <div class="result-card">
+      <h3>Project Brief</h3>
+      <textarea id="brief" class="editable"></textarea>
+    </div>
+
+    <div class="result-card">
+      <h3>Deliverables Checklist</h3>
+      <div id="checklist"></div>
+    </div>
+
+    <div class="result-card">
+      <h3>Questions for the Client</h3>
+      <ol id="questions"></ol>
+    </div>
+
+    <div class="actions">
+      <button id="copyBtn" type="button">Copy Complete Brief</button>
+    </div>
+    <p id="copyStatus" class="hint"></p>
+  </section>
+</main>
+
+<footer>
+  BriefReady © 2026 | Built by Team KALAJAADU
+  <p>Clear requirements. Better projects.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
