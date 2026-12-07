@@ -9,8 +9,24 @@
 <body>
 
 <header class="navbar">
-  <div class="logo">Brief<span>Ready.</span></div>
-  <div class="tagline">Plan smarter. Build better.</div>
+  <div class="navbar-inner">
+    <div class="logo">Brief<span>Ready.</span></div>
+    <div class="nav-right">
+      <div class="tagline">Plan smarter. Build better.</div>
+      <div class="menu-wrapper">
+        <button id="menuBtn" type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">⋮</button>
+        <div id="navMenu" class="nav-menu" role="menu" hidden>
+          <button id="openHistoryMenuBtn" type="button" class="nav-menu-item" role="menuitem">
+            <span>Analysis History</span>
+            <span id="historyBadge" class="menu-badge">0</span>
+          </button>
+          <button id="openGuidanceMenuBtn" type="button" class="nav-menu-item" role="menuitem">
+            <span>Help &amp; Guidance</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main class="container">
@@ -21,13 +37,46 @@
   </section>
 
   <section class="input-card">
-    <label for="request">CLIENT PROJECT REQUEST</label>
+    <div class="input-header">
+      <label for="request">CLIENT PROJECT REQUEST</label>
+      <div class="input-tools">
+        <select id="voiceLang" class="tool-select" aria-label="Voice input language">
+          <option value="en-US">English</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="mr-IN">Marathi</option>
+        </select>
+        <button id="micBtn" type="button" class="tool-btn" aria-pressed="false" title="Start voice input">🎤 Voice</button>
+        <button id="attachBtn" type="button" class="tool-btn" aria-label="Attach files" title="Attach .txt, .md, image, or video files">+ Attach</button>
+        <input id="fileInput" type="file" multiple accept=".txt,.md,image/*,video/*" hidden>
+      </div>
+    </div>
+
+    <p id="voiceStatus" class="tool-status" aria-live="polite" hidden></p>
+
     <textarea id="request" placeholder="Example: Build a modern website quickly with a contact page..."></textarea>
+
+    <div id="suggestionsSection" class="suggestions-box">
+      <div class="suggestions-header">
+        <span class="suggestions-label">LIVE SUGGESTIONS</span>
+        <span id="suggestionsHint" class="hint">Click to add missing project details</span>
+      </div>
+      <div id="suggestionsList" class="suggestions-list"></div>
+    </div>
+
+    <div id="attachmentsContainer" class="attachments-box" hidden>
+      <div class="attachments-header">
+        <span class="suggestions-label">ATTACHMENTS</span>
+        <span id="attachmentNote" class="hint">Stored locally in your browser</span>
+      </div>
+      <div id="attachmentsList" class="attachments-list"></div>
+    </div>
+    <p id="attachmentStatus" class="tool-status" aria-live="polite" hidden></p>
+
     <div class="input-footer">
       <span>Don't include passwords or sensitive information.</span>
       <button id="analyzeBtn" type="button">Analyze Request →</button>
     </div>
-    <p id="error" class="error"></p>
+    <p id="error" class="error" aria-live="polite"></p>
   </section>
 
   <section id="results" hidden>
@@ -37,6 +86,28 @@
         <h2>Your Project Breakdown</h2>
       </div>
       <button id="resetBtn" type="button" class="secondary">New Request</button>
+    </div>
+
+    <div class="score-card">
+      <div class="score-ring-wrap" aria-label="Brief Completeness score">
+        <svg class="score-ring" viewBox="0 0 100 100" role="img" aria-labelledby="scoreTitle">
+          <title id="scoreTitle">Brief Completeness Score</title>
+          <circle class="score-ring-track" cx="50" cy="50" r="42"></circle>
+          <circle id="scoreRingProgress" class="score-ring-progress" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+        </svg>
+        <div class="score-ring-center">
+          <strong id="scoreValue">0</strong>
+          <span>/ 100</span>
+        </div>
+      </div>
+      <div class="score-details">
+        <div class="score-header">
+          <h3>Brief Completeness</h3>
+          <span id="scoreBadge" class="score-badge">Needs Details</span>
+        </div>
+        <p id="scoreNote" class="hint">Measures how complete this brief is based on confirmed details, unclear phrases, and missing fields — not project success probability.</p>
+        <ul id="scoreBreakdown" class="score-breakdown"></ul>
+      </div>
     </div>
 
     <div class="stats">
@@ -54,22 +125,33 @@
       </div>
     </div>
 
-    <div class="result-card">
+    <div class="result-card confirmed-card">
       <h3>✓ Confirmed Requirements</h3>
       <p class="hint">Details explicitly mentioned by the client.</p>
       <ul id="confirmedList"></ul>
     </div>
 
-    <div class="result-card">
+    <div class="result-card unclear-card">
       <h3>! Unclear Requirements</h3>
       <p class="hint">Vague words or statements needing clarification.</p>
       <ul id="unclearList"></ul>
     </div>
 
-    <div class="result-card">
+    <div class="result-card missing-card">
       <h3>○ Missing Information</h3>
       <p class="hint">Important details not provided by the client.</p>
       <ul id="missingList"></ul>
+    </div>
+
+    <div id="guidanceCard" class="result-card guidance-card">
+      <div class="card-title-row">
+        <div>
+          <h3>Missing &amp; Unclear Guidance</h3>
+          <p class="hint">What is missing or unclear, why it matters, and what to ask the client.</p>
+        </div>
+        <button id="helpGuidanceBtn" type="button" class="tool-btn">? Help / Guidance</button>
+      </div>
+      <div id="guidanceList" class="guidance-list"></div>
     </div>
 
     <div class="result-card">
@@ -88,11 +170,72 @@
     </div>
 
     <div class="actions">
+      <button id="saveBtn" type="button" class="secondary">Save Analysis</button>
       <button id="copyBtn" type="button">Copy Complete Brief</button>
     </div>
-    <p id="copyStatus" class="hint"></p>
+    <p id="saveStatus" class="hint save-status" aria-live="polite"></p>
+    <p id="copyStatus" class="hint copy-status" aria-live="polite"></p>
   </section>
 </main>
+
+<div id="historyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle" hidden>
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">SAVED WORK</span>
+        <h2 id="historyModalTitle">Analysis History</h2>
+      </div>
+      <button id="closeHistoryBtn" type="button" class="modal-close" aria-label="Close history">×</button>
+    </div>
+    <div class="history-controls">
+      <input id="historySearch" type="search" class="history-search" placeholder="Search saved analyses by title or prompt..." aria-label="Search saved analyses">
+      <button id="clearHistoryBtn" type="button" class="tool-btn danger-btn">Clear History</button>
+    </div>
+    <div id="clearHistoryConfirm" class="confirm-bar" hidden>
+      <span>Delete all saved analyses from local storage?</span>
+      <div class="confirm-actions">
+        <button id="confirmClearHistoryBtn" type="button" class="tool-btn danger-solid-btn">Yes, Clear All</button>
+        <button id="cancelClearHistoryBtn" type="button" class="tool-btn">Cancel</button>
+      </div>
+    </div>
+    <p id="historyStatus" class="tool-status" aria-live="polite" hidden></p>
+    <div id="historyList" class="history-list"></div>
+  </div>
+</div>
+
+<div id="guidanceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guidanceModalTitle" hidden>
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">SCOPING GUIDE</span>
+        <h2 id="guidanceModalTitle">Brief Writing &amp; Completeness Guide</h2>
+      </div>
+      <button id="closeGuidanceBtn" type="button" class="modal-close" aria-label="Close guidance">×</button>
+    </div>
+    <div class="guidance-modal-body">
+      <div class="guide-section">
+        <h3>How Brief Completeness Is Calculated</h3>
+        <p class="hint">The score (0–100) measures how thorough the written brief is, not project success probability:</p>
+        <ul class="guide-list">
+          <li><strong>Essential Details (up to 65 pts):</strong> Covers the 7 core planning fields (Deadline, Number of pages, Budget, Target audience, Content &amp; images, Hosting, Maintenance).</li>
+          <li><strong>Confirmed Scope (up to 20 pts):</strong> Awards points for explicitly identified requirements and specified project details.</li>
+          <li><strong>Clarity Check (up to 15 pts):</strong> Starts at 15 when confirmed items exist and deducts 5 points per unclear or vague statement.</li>
+        </ul>
+      </div>
+      <div class="guide-section">
+        <h3>Why Clarifying Early Matters</h3>
+        <p class="hint">Confirming pages/screens, content ownership, hosting, and subjective words (like “modern” or “fast”) before coding avoids scope creep and rework.</p>
+      </div>
+      <div class="guide-section">
+        <h3>External Reference Guides</h3>
+        <ul class="guide-links">
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">MDN Web Docs — Web Development Planning &amp; Fundamentals</a></li>
+          <li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/" target="_blank" rel="noopener noreferrer">W3C WAI — Introduction to Web Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer>
   BriefReady © 2026 | Built by Team KALAJAADU
