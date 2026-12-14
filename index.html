@@ -1,18 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BriefReady helps you convert vague client project requests into clear requirements, completeness scores, and exportable PDF briefs.">
   <title>BriefReady - Project Brief Generator</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("briefready_theme_v1");
+        var theme = (saved === "light" || saved === "dark")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
 <header class="navbar">
   <div class="navbar-inner">
-    <div class="logo">Brief<span>Ready.</span></div>
+    <button id="brandHomeBtn" type="button" class="logo-btn" aria-label="BriefReady Home">
+      <span class="logo">Brief<span>Ready.</span></span>
+    </button>
     <div class="nav-right">
       <div class="tagline">Plan smarter. Build better.</div>
+      <button id="navWorkspaceBtn" type="button" class="tool-btn nav-link-btn">Open App</button>
+      <button id="openHistoryNavBtn" type="button" class="tool-btn nav-link-btn">
+        <span>History</span>
+        <span id="navHistoryBadge" class="menu-badge">0</span>
+      </button>
+      <button id="themeToggleBtn" type="button" class="tool-btn" aria-pressed="false" title="Switch light and dark theme">☀ Light</button>
+      <button id="accountBtn" type="button" class="tool-btn" title="Guest status and sign-in information">Guest · Sign In</button>
       <div class="menu-wrapper">
         <button id="menuBtn" type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">⋮</button>
         <div id="navMenu" class="nav-menu" role="menu" hidden>
@@ -23,17 +44,127 @@
           <button id="openGuidanceMenuBtn" type="button" class="nav-menu-item" role="menuitem">
             <span>Help &amp; Guidance</span>
           </button>
+          <button id="openAssistantMenuBtn" type="button" class="nav-menu-item" role="menuitem">
+            <span>Help Assistant</span>
+          </button>
         </div>
       </div>
     </div>
   </div>
 </header>
 
-<main class="container">
-  <section class="hero">
-    <span class="eyebrow">SMART PROJECT PLANNING</span>
-    <h1>Turn vague requests into <span>clear briefs.</span></h1>
-    <p>Paste your client's project request. BriefReady will identify confirmed requirements, unclear details and missing information.</p>
+<section id="landingView" class="landing-view">
+  <div class="container landing-container">
+    <div class="landing-hero">
+      <div class="landing-copy">
+        <span class="eyebrow">SMART PROJECT PLANNING · TEAM KALAJAADU</span>
+        <h1>Turn Your Ideas Into <span>Clear Project Briefs.</span></h1>
+        <p class="landing-desc">Describe your project in simple words. BriefReady helps you organise requirements, identify missing details and create clear project briefs.</p>
+        <div class="landing-cta">
+          <button id="getStartedBtn" type="button" class="cta-primary">Get Started →</button>
+          <button id="landingGuestBtn" type="button" class="secondary">Continue as Guest</button>
+          <button id="landingSignInBtn" type="button" class="tool-btn">Sign In / Create Account</button>
+        </div>
+        <p class="landing-trust hint">Runs 100% locally in your browser · No backend login required · Guest history saved locally</p>
+      </div>
+
+      <aside class="landing-preview" aria-label="BriefReady product preview">
+        <div class="preview-topbar">
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span class="preview-title">BriefReady Preview</span>
+        </div>
+        <div class="preview-prompt">
+          <span class="suggestions-label">SAMPLE CLIENT REQUEST</span>
+          <p>"Build a modern website quickly with a contact page and login for college students."</p>
+        </div>
+        <div class="preview-grid">
+          <div class="preview-pill is-confirmed">
+            <strong>Confirmed</strong>
+            <span>website, contact page, login, audience</span>
+          </div>
+          <div class="preview-pill is-unclear">
+            <strong>Unclear</strong>
+            <span>"modern", "quickly"</span>
+          </div>
+          <div class="preview-pill is-missing">
+            <strong>Missing</strong>
+            <span>Deadline, Budget, Pages, Hosting</span>
+          </div>
+        </div>
+        <div class="preview-score-bar">
+          <span>Brief Completeness</span>
+          <strong>29 / 100</strong>
+        </div>
+      </aside>
+    </div>
+
+    <div class="landing-section">
+      <div class="landing-section-head">
+        <span class="eyebrow">KEY CAPABILITIES</span>
+        <h2>Built for Faster Client Alignment</h2>
+      </div>
+      <div class="landing-grid-3">
+        <article class="feature-card">
+          <span class="feature-num">01</span>
+          <h3>Smarter Requirement Analysis</h3>
+          <p>Rule-based analysis separates confirmed features from vague phrases, handles negations, and flags missing scope details.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">02</span>
+          <h3>Professional PDF Brief Export</h3>
+          <p>Generate a clean multi-page project brief with your edited notes, checklist states, and prioritised client questions.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">03</span>
+          <h3>Ready-to-use Project Templates</h3>
+          <p>Start in seconds with 8 realistic templates covering e-commerce, portfolios, mobile apps, education, blogs, and landing pages.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="landing-section">
+      <div class="landing-section-head">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>Three Simple Steps</h2>
+      </div>
+      <div class="landing-grid-3">
+        <div class="step-card">
+          <span class="step-badge">Step 1</span>
+          <h3>Enter Request or Choose Template</h3>
+          <p>Paste a client message, dictate by voice, attach <code>.txt</code>/<code>.md</code> notes, or pick from 8 project templates.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-badge">Step 2</span>
+          <h3>Review Score &amp; Missing Details</h3>
+          <p>Inspect Confirmed, Unclear, and Missing items, completeness breakdown, and guidance on what to ask next.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-badge">Step 3</span>
+          <h3>Edit Brief &amp; Export PDF</h3>
+          <p>Customise the generated brief, check off deliverables, save to local history, copy, or export as PDF.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="appWorkspace" class="container" hidden>
+  <section class="workspace-header">
+    <div class="workspace-intro">
+      <span class="eyebrow">BRIEFREADY WORKSPACE</span>
+      <h1>Analyze Your Client Project Request</h1>
+      <p>Enter a client request below, try a sample project, or pick a template. Review the breakdown, refine your brief, and export a PDF.</p>
+    </div>
+    <div class="workspace-quickbar">
+      <div class="workspace-quick-actions">
+        <button id="trySampleBtn" type="button" class="secondary">Try Sample Project</button>
+        <button id="workspaceHistoryBtn" type="button" class="tool-btn">Saved History (<span id="workspaceHistoryCount">0</span>)</button>
+        <button id="workspaceHelpBtn" type="button" class="tool-btn">? Open Help Assistant</button>
+      </div>
+      <span id="workspaceGuestStatus" class="guest-pill">Guest Mode · History saved locally</span>
+    </div>
   </section>
 
   <section class="input-card">
@@ -77,6 +208,42 @@
       <button id="analyzeBtn" type="button">Analyze Request →</button>
     </div>
     <p id="error" class="error" aria-live="polite"></p>
+  </section>
+
+  <section id="templatesSection" class="templates-card" aria-labelledby="templatesHeading">
+    <div class="templates-header">
+      <div>
+        <span class="suggestions-label">PROJECT TEMPLATES</span>
+        <h2 id="templatesHeading">Start from a Sample Request</h2>
+        <p class="hint">Choose a category, preview a realistic template, and insert it into the request box to edit or analyze.</p>
+      </div>
+      <div id="templateFilters" class="template-filters" role="group" aria-label="Filter templates by category"></div>
+    </div>
+
+    <div id="templatesGrid" class="templates-grid"></div>
+
+    <div id="templatePreviewBox" class="template-preview" aria-live="polite">
+      <p id="templatePreviewEmpty" class="hint">Select any template above and click Preview to inspect its sample project request.</p>
+      <div id="templatePreviewContent" hidden>
+        <div class="template-preview-head">
+          <div>
+            <span id="templatePreviewCategory" class="template-category"></span>
+            <h3 id="templatePreviewTitle"></h3>
+            <p id="templatePreviewDesc" class="hint"></p>
+          </div>
+          <button id="useTemplateBtn" type="button" class="secondary">Use Template</button>
+        </div>
+        <pre id="templatePreviewText" class="template-preview-text"></pre>
+        <div id="templateConfirmBar" class="confirm-bar" hidden>
+          <span id="templateConfirmMsg">Insert this template into the request box?</span>
+          <div class="confirm-actions">
+            <button id="confirmUseTemplateBtn" type="button" class="tool-btn confirm-blue-btn">Confirm &amp; Use</button>
+            <button id="cancelUseTemplateBtn" type="button" class="tool-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="templateStatus" class="tool-status" aria-live="polite" hidden></p>
   </section>
 
   <section id="results" hidden>
@@ -171,12 +338,35 @@
 
     <div class="actions">
       <button id="saveBtn" type="button" class="secondary">Save Analysis</button>
+      <button id="exportPdfBtn" type="button" class="secondary" disabled title="Complete an analysis to export PDF">Export PDF</button>
       <button id="copyBtn" type="button">Copy Complete Brief</button>
     </div>
     <p id="saveStatus" class="hint save-status" aria-live="polite"></p>
+    <p id="exportStatus" class="hint export-status" aria-live="polite"></p>
     <p id="copyStatus" class="hint copy-status" aria-live="polite"></p>
   </section>
 </main>
+
+<button id="helpAssistantBtn" type="button" class="assistant-fab" aria-haspopup="dialog" aria-controls="assistantDrawer" aria-expanded="false">? Help</button>
+
+<aside id="assistantDrawer" class="assistant-drawer" role="dialog" aria-modal="true" aria-labelledby="assistantTitle" hidden>
+  <div class="assistant-panel">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">RULE-BASED GUIDE</span>
+        <h2 id="assistantTitle">BriefReady Help Assistant</h2>
+        <p class="hint">Curated step-by-step answers (keyword lookup, not AI).</p>
+      </div>
+      <button id="closeAssistantBtn" type="button" class="modal-close" aria-label="Close help assistant">×</button>
+    </div>
+    <div class="assistant-search-row">
+      <input id="assistantSearch" type="search" class="history-search" placeholder="Ask a question (e.g. export PDF, templates, unclear)..." aria-label="Search help topics">
+      <button id="assistantAskBtn" type="button" class="tool-btn confirm-blue-btn">Ask</button>
+    </div>
+    <div id="assistantSuggestions" class="assistant-suggestions"></div>
+    <div id="assistantResponse" class="assistant-response" aria-live="polite"></div>
+  </div>
+</aside>
 
 <div id="historyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle" hidden>
   <div class="modal-panel">
@@ -223,8 +413,9 @@
         </ul>
       </div>
       <div class="guide-section">
-        <h3>Why Clarifying Early Matters</h3>
-        <p class="hint">Confirming pages/screens, content ownership, hosting, and subjective words (like “modern” or “fast”) before coding avoids scope creep and rework.</p>
+        <h3>Technical Terms Reference</h3>
+        <p class="hint">Trusted reference links for common terms found in client briefs:</p>
+        <div id="guidanceLearningLinks" class="learning-chips"></div>
       </div>
       <div class="guide-section">
         <h3>External Reference Guides</h3>
@@ -237,10 +428,38 @@
   </div>
 </div>
 
+<div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">ACCESS MODE</span>
+        <h2 id="authModalTitle">Guest Access &amp; Account Status</h2>
+      </div>
+      <button id="closeAuthBtn" type="button" class="modal-close" aria-label="Close access options">×</button>
+    </div>
+    <div class="guidance-modal-body">
+      <div class="auth-option-card">
+        <h3>Continue as Guest (Active)</h3>
+        <p class="hint">Use the complete BriefReady application immediately without creating an account—including requirement analysis, all 8 templates, PDF export, and local history stored in your browser's <code>localStorage</code>.</p>
+        <div class="auth-actions">
+          <button id="continueGuestBtn" type="button" class="cta-primary">Continue as Guest →</button>
+        </div>
+      </div>
+      <div class="auth-option-card is-info">
+        <h3>Sign In / Create Account (No Backend Configured)</h3>
+        <p class="hint">BriefReady currently runs as a static client-side site with no authentication server or database. Password sign-in is intentionally not simulated so credentials are never collected insecurely.</p>
+        <p class="hint auth-note"><strong>What is required for future cloud accounts:</strong> A configured authentication provider (such as GitHub/Google OAuth, Firebase Auth, or Supabase Auth) plus a backend database to sync saved briefs across devices.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   BriefReady © 2026 | Built by Team KALAJAADU
   <p>Clear requirements. Better projects.</p>
 </footer>
+
+<section id="printDocument" class="print-document" aria-hidden="true"></section>
 
 <script src="script.js"></script>
 </body>
